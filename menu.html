@@ -27,7 +27,7 @@
                             <p>{{ row[3] }}</p>
                             <img src="{{ row[5] }}">
                             <p>{{ row[4] }}</p>
-                            <button name="add-cart">Add to cart</button>
+                            <button id="{{row[0]}}"name="add-cart">Add to cart</button>
                         </div>
                     {% endif %}
                 {% endfor %}
@@ -54,13 +54,17 @@
 
     for (let i = 0; i < add_buttons.length; i++){
         add_buttons[i].addEventListener("click", function(){
+            let food_title = add_buttons[i].parentElement.children[0].textContent;
             $.ajax({
                 url: "/add-food",
                 type: "POST",
                 contentType: "application/json",
                 data: JSON.stringify({
-                    "food-id": add_buttons[i].id
-                })
+                    "food-id": add_buttons[i].getAttribute("id")
+                }),
+                success: function(response){
+                    alert(food_title + " " + response)
+                }
             })
         })
     }

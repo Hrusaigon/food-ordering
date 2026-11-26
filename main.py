@@ -5,8 +5,12 @@ current_folder = os.getcwd() # current working directory
 
 app = Flask(__name__, template_folder=current_folder, static_folder=current_folder)
 
+app.config["SECRET_KEY"] = "qwoiujderw34e56ty7uijq2345678uhgfd1234890[P;'.,/MN BCFXDSE56789POKL;M]"
+
 @app.route("/")
 def default():
+    if not "cart" in session:
+        session["cart"] = {}
     return render_template("default.html")
 
 @app.route("/about-us")
@@ -30,9 +34,24 @@ def menu():
 def add_food():
     data = request.get_json()
 
+    cart = session.get("cart")
+    if not data["food-id"] in cart:
+        cart[data["food-id"]] = 1
+    else:
+        cart[data["food-id"]] += 1
+    session["cart"] = cart
+    print(session["cart"])
+    return "added successfully!"
 
 @app.route("/cart")
 def cart():
+    cart = session.get("cart")
+    db = sqlite3.connect("food.db")
+    cursor = db.cursor()
+
+    query = """SELECT id, name, price FROM menu"""
+    menu = cursor.execute(query).fetchall()
+
     return render_template("cart.html")
 
 

@@ -46,4 +46,5 @@ body {
     background-color: darkgoldenrod;
     box-shadow: 1px;
     color: white;
+    cursor: pointer;
 }
