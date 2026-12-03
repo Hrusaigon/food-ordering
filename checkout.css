@@ -86,8 +86,8 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--white);
 }
 
-.form    { width: 100%; max-width: 440px; }
-.summary { width: 100%; max-width: 360px; }
+.form    { width: 100%; max-width: 700px; }
+.summary { width: 100%; max-width: 660px; }
 
 /* ==========================================================
    Form sections

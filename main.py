@@ -19,6 +19,8 @@ def about_us():
 
 @app.route("/menu")
 def menu():
+    if not "cart" in session:
+        session["cart"] = {}
     db = sqlite3.connect("food.db")
     cursor = db.cursor()
 
@@ -49,10 +51,19 @@ def cart():
     db = sqlite3.connect("food.db")
     cursor = db.cursor()
 
-    query = """SELECT id, name, price FROM menu"""
-    menu = cursor.execute(query).fetchall()
 
-    return render_template("cart.html")
+
+    dishes = []
+    for id in cart:
+        # Filter all dishes having the same id with the dishes in the cart
+        query = """SELECT id, name, price FROM menu where id = ?"""
+        dish = cursor.execute(query, (id, )).fetchone()
+        dish = list(dish)
+        dish.append(cart[id]) # add the amount of dish in cart
+        dishes.append(dish)
+    
+    #print(menu)
+    return render_template("cart.html", dishes=dishes)
 
 
 @app.route("/checkout")

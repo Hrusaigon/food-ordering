@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .screen {
   display: flex;
   flex-direction: column;
-  max-width: 75%;
+  max-width: 90%;
   min-height: 100vh;
   margin: 0 auto;
   background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));

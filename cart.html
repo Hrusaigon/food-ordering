@@ -23,25 +23,21 @@
 
     <!-- Cart -->
     <main class="cart">
-
-      <article class="product">
+      {% for dish in dishes %}
+      <article class="product" id="{{dish[0]}}">
         <div class="product__content"></div>
+        <img src="{{dish[3]}}" width="50px">
+        <div>
+          <h4>{{dish[1]}}</h4>
+          <p>{{dish[2]}}</p>
+        </div>
         <div class="stepper">
           <button type="button" class="stepper__btn" aria-label="Increase quantity">+</button>
-          <output class="stepper__qty">2</output>
+          <output class="stepper__qty">{{dish[4]}}</output>
           <button type="button" class="stepper__btn" aria-label="Decrease quantity">&minus;</button>
         </div>
       </article>
-
-      <article class="product">
-        <div class="product__content"></div>
-        <div class="stepper">
-          <button type="button" class="stepper__btn" aria-label="Increase quantity">+</button>
-          <output class="stepper__qty">2</output>
-          <button type="button" class="stepper__btn" aria-label="Decrease quantity">&minus;</button>
-        </div>
-      </article>
-
+      {%endfor%}
     </main>
 
     <!-- Order info sheet -->
@@ -49,7 +45,7 @@
       <h2 id="order-info">Order Info</h2>
 
       <dl class="rows">
-        <div class="rows__item">
+        <div class="rows__item">  
           <dt>Subtotal:</dt>
           <dd>$350</dd>
         </div>
