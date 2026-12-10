@@ -95,7 +95,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ==========================================================
-   Cart items
+                            Cart items
    ========================================================== */
 .cart {
   display: flex;

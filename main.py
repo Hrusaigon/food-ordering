@@ -42,7 +42,7 @@ def add_food():
     else:
         cart[data["food-id"]] += 1
     session["cart"] = cart
-    print(session["cart"])
+    # print(session["cart"])
     return "added successfully!"
 
 @app.route("/cart")
@@ -51,20 +51,17 @@ def cart():
     db = sqlite3.connect("food.db")
     cursor = db.cursor()
 
-
-
     dishes = []
     for id in cart:
         # Filter all dishes having the same id with the dishes in the cart
-        query = """SELECT id, name, price FROM menu where id = ?"""
+        query = """SELECT id, name, price, image FROM menu where id = ?"""
         dish = cursor.execute(query, (id, )).fetchone()
         dish = list(dish)
         dish.append(cart[id]) # add the amount of dish in cart
         dishes.append(dish)
     
-    #print(menu)
+    print(dishes)
     return render_template("cart.html", dishes=dishes)
-
 
 @app.route("/checkout")
 def finalize():
