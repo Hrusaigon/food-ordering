@@ -128,19 +128,20 @@
     <!-- ============ RIGHT: SUMMARY ============ -->
     <aside class="checkout__summary">
       <div class="summary">
-
+        {% for dish in dishes %}
         <!-- Cart item -->
         <div class="item">
           <div class="thumb thumb--pin">
-            <span class="badge">1</span>
+            <img class="item-image" src="{{dish[3]}}" height="53px" width="53px">
+            <span class="badge">{{dish[4]}}</span>
           </div>
           <div class="item__info">
-            <p class="item__name">Absolute Solver Pin</p>
+            <p class="item__name">{{dish[1]}}</p>
             <a href="#" class="item__options">Change options</a>
           </div>
-          <p class="item__price">₫315,000</p>
+          <p class="item__price">{{dish[2]}}</p>
         </div>
-
+        {%endfor%}
         <!-- Discount -->
         <div class="discount">
           <input type="text" name="discount" placeholder="Discount code" aria-label="Discount code">
@@ -151,15 +152,11 @@
         <dl class="totals">
           <div class="totals__row">
             <dt>Subtotal</dt>
-            <dd>₫315,000</dd>
-          </div>
-          <div class="totals__row">
-            <dt>Shipping</dt>
-            <dd>₫60,000</dd>
+            <dd name = "subtotal"></dd>
           </div>
           <div class="totals__row totals__row--total">
             <dt>Total</dt>
-            <dd><span class="currency">VND</span> ₫375,000</dd>
+            <dd></dd>
           </div>
         </dl>
 
@@ -171,3 +168,17 @@
   </div>
 </body>
 </html>
+<script>
+  let items = document.getElementsByClassName("item")
+  let total = 0
+  for (let i = 0; i < items.length; i++){
+    let price = +items[i].children[2].textContent.replace('£', '')
+    let quantity = +items[i].children[0].children[1].textContent
+    
+    total += price * quantity
+  }
+  console.log(total)
+  document.getElementsByName("subtotal")[0].innerText = "£" + total.toString()
+  document.getElementsByClassName("totals__row totals__row--total")[0].children[1].innerText = "£" + total.toString()
+   
+</script>

@@ -340,7 +340,11 @@ button, input, select { font: inherit; color: inherit; }
   background: #2f3a4a;
 }
 
-.thumb--pin    { width: 52px; height: 52px; background: radial-gradient(circle at 50% 50%, #e2578f 0 18%, #f7e9f1 19% 100%); }
+.item-image {
+  border-radius: 8px
+}
+
+.thumb--pin    { width: 52px; height: 52px;}
 .thumb--circus { background: linear-gradient(135deg, #f4a3c4 0 33%, #7cc4ee 33% 66%, #f2c94c 66%); }
 .thumb--drones { background: linear-gradient(135deg, #1b1f2b 0 50%, #55607a 50%); }
 .thumb--doll   { background: linear-gradient(135deg, #8e44ad 0 50%, #e8b54a 50%); }

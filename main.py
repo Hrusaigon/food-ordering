@@ -57,7 +57,7 @@ def cart():
         query = """SELECT id, name, price, image FROM menu where id = ?"""
         dish = cursor.execute(query, (id, )).fetchone()
         dish = list(dish)
-        dish.append(cart[id]) # add the amount of dish in cart
+        dish.append(cart[id]) # add the amount of this dish
         dishes.append(dish)
     
     print(dishes)
@@ -65,7 +65,22 @@ def cart():
 
 @app.route("/checkout")
 def finalize():
-    return render_template("checkout.html")
+    cart = session.get("cart")
+    db = sqlite3.connect("food.db")
+    cursor = db.cursor()
+
+    dishes = []
+    for id in cart:
+        # Filter all dishes having the same id with the dishes in the cart
+        query = """SELECT id, name, price, image FROM menu where id = ?"""
+        dish = cursor.execute(query, (id, )).fetchone()
+        dish = list(dish)
+        dish.append(cart[id]) # add the amount of this dish
+        dishes.append(dish)
+
+    print(dishes)
+
+    return render_template("checkout.html", dishes=dishes)
 
 if __name__ == "__main__":
     app.run(host = "0.0.0.0", debug = True)
